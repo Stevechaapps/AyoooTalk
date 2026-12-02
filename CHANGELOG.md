@@ -3,6 +3,33 @@
 Release notes are published with each build on the
 [Releases page](https://github.com/Stevechaapps/AyoooTalk/releases).
 
+## 1.4.12 — 2026-12-02
+
+- **The phone rings, even from a cold start.** The ring used to be played only
+  by the app's interface, so a phone that had been asleep — with no app process
+  running — showed a call card in silence. The same ringtone now also plays from
+  the notification service, so a backgrounded or frozen phone makes sound.
+- **One push handler instead of three.** Three push receivers were registered
+  and Android picked one per device; on some phones it picked a component that
+  does nothing, which is the same as no push. Only the one that rings the phone
+  is registered now.
+- **Decline actually declines.** The Decline button used to only dismiss the
+  card — the other phone kept ringing and the account stayed "in a call". It
+  now tells the server, which stops the ring immediately.
+- **"Already in a call" self-heals.** A call left behind on this device is
+  released at sign-in, and a call that ends while the connection is down no
+  longer blocks the next one.
+- **A call that never connects now ends.** No connection within 30 seconds is
+  called off with an explanation instead of a permanent "Connecting".
+- **Actions are honest about being offline.** Placing, answering or ending a
+  call while the socket is down used to be silently swallowed; it now says
+  "Not connected. Reconnecting".
+- **Change password** (Settings), with no email or phone number involved. The
+  current password is the only claim of ownership and all other devices are
+  signed out on success.
+- Release builds refuse to fall back to debug signing, which would otherwise
+  produce an APK that installs once and can never be updated.
+
 ## 1.4.11 — 2026-12-02
 
 - **Calls survive a server blip.** Losing the signaling connection no longer

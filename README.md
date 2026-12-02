@@ -28,7 +28,7 @@
 | **Price** | Free; no ads, no subscriptions, no in-app purchases |
 | **Account recovery** | None, by design — no email or phone number is collected |
 | **Size** | ~27 MB universal |
-| **Latest version** | 1.4.10 (November 2026) |
+| **Latest version** | 1.4.11 (December 2026) |
 | **Source** | Proprietary; this repository hosts release builds only |
 | **Website** | [ayoootalk.com](https://ayoootalk.com) |
 

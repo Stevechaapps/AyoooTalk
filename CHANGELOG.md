@@ -3,6 +3,25 @@
 Release notes are published with each build on the
 [Releases page](https://github.com/Stevechaapps/AyoooTalk/releases).
 
+## 1.4.13 — 2026-12-03
+
+- **The connection gauge tells the truth.** A far-away server is no longer read
+  as a bad line: 172 ms to the edge now reads "Excellent" rather than "Weak", so
+  a good connection on fibre no longer looks broken. The bands start where
+  delay actually begins to matter (the E-model's knee, 177 ms one-way).
+- **One hiccup no longer moves the grade.** Jitter is a median rather than an
+  average, so a single spike cannot drag the reading down, and one lost probe
+  out of twelve is treated as noise instead of a two-bar penalty.
+- **The label stops jumping.** It moves at most one step per measurement, so it
+  settles instead of bouncing between Weak, Fair and Good.
+- **Your chosen sound quality is no longer silently downgraded.** The app used to
+  force the 24 kbps Data saver profile on evidence as thin as two bars from one
+  sample — and since distance already cost a bar, ordinary Wi-Fi jitter was
+  enough. It now needs a genuinely failing link held for a full two-minute
+  window, and a manually pinned profile wins.
+- The dead `recommendedProfileId` helper, which advertised behaviour the app did
+  not have, is removed.
+
 ## 1.4.12 — 2026-12-02
 
 - **The phone rings, even from a cold start.** The ring used to be played only
